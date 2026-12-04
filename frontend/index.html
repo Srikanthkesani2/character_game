@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080D1E">
+
+    <title>CHARACTR - Comic Quest</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- BACKGROUND -->
+    <div class="background"></div>
+    <div class="halftone"></div>
+
+    <!-- HEADER -->
+    <header class="topbar">
+        <div class="logo">✦ CHARACTR<span>!</span></div>
+        <div class="top-label">THE PERSONALITY COMIC UNIVERSE</div>
+        <div class="player-label">PLAYER 001</div>
+    </header>
+
+
+    <!-- TOP CHARACTER PARADE -->
+    <div class="comic-lane top-lane">
+        <div class="comic-track">
+
+            <div class="comic-group">
+                <div class="comic-character explorer">
+                    <span>🧭</span><b>EXPLORER</b>
+                </div>
+                <div class="comic-character thinker">
+                    <span>🧠</span><b>THINKER</b>
+                </div>
+                <div class="comic-character clever">
+                    <span>⚡</span><b>CLEVER</b>
+                </div>
+                <div class="comic-character leader">
+                    <span>🦸</span><b>LEADER</b>
+                </div>
+                <div class="comic-character creator">
+                    <span>🎨</span><b>CREATOR</b>
+                </div>
+                <div class="comic-character empath">
+                    <span>💚</span><b>EMPATH</b>
+                </div>
+            </div>
+
+            <div class="comic-group" aria-hidden="true">
+                <div class="comic-character explorer">
+                    <span>🧭</span><b>EXPLORER</b>
+                </div>
+                <div class="comic-character thinker">
+                    <span>🧠</span><b>THINKER</b>
+                </div>
+                <div class="comic-character clever">
+                    <span>⚡</span><b>CLEVER</b>
+                </div>
+                <div class="comic-character leader">
+                    <span>🦸</span><b>LEADER</b>
+                </div>
+                <div class="comic-character creator">
+                    <span>🎨</span><b>CREATOR</b>
+                </div>
+                <div class="comic-character empath">
+                    <span>💚</span><b>EMPATH</b>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- CENTRAL QUIZ -->
+    <main class="quiz-stage">
+
+        <div class="comic-effect effect-left">POW!</div>
+        <div class="comic-effect effect-right">ZAP!</div>
+
+        <section class="quiz-card">
+
+            <div class="quiz-header">
+                <span>✦ THE PERSONALITY QUEST</span>
+                <span class="live-tag">ARCADE MODE</span>
+            </div>
+
+            <div class="progress-info">
+                <span>YOUR JOURNEY</span>
+                <span id="questionCounter">QUESTION 01 / 15</span>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="question-content">
+
+                <p class="question-kicker">SCENE 01 — NEW BEGINNINGS</p>
+
+                <h1 id="questionText">
+                    You enter a completely unfamiliar city.
+                    What do you do first?
+                </h1>
+
+                <p class="instruction">
+                    Choose the action that feels most natural to you.
+                </p>
+
+                <div class="answer-grid" id="answerGrid">
+
+                    <button class="answer-option" data-option="1" aria-pressed="false">
+                        <span class="option-number">01</span>
+                        <span class="option-text">Explore the unknown streets</span>
+                        <span class="option-arrow">↗</span>
+                    </button>
+
+                    <button class="answer-option" data-option="2" aria-pressed="false">
+                        <span class="option-number">02</span>
+                        <span class="option-text">Observe the surroundings carefully</span>
+                        <span class="option-arrow">↗</span>
+                    </button>
+
+                    <button class="answer-option" data-option="3" aria-pressed="false">
+                        <span class="option-number">03</span>
+                        <span class="option-text">Find the smartest route</span>
+                        <span class="option-arrow">↗</span>
+                    </button>
+
+                    <button class="answer-option" data-option="4" aria-pressed="false">
+                        <span class="option-number">04</span>
+                        <span class="option-text">Talk to the local people</span>
+                        <span class="option-arrow">↗</span>
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="quiz-footer">
+
+                <span id="selectionMessage">
+                    SELECT ONE ANSWER TO CONTINUE
+                </span>
+
+                <button id="nextButton" disabled>
+                    NEXT →
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- BOTTOM CHARACTER PARADE -->
+    <div class="comic-lane bottom-lane">
+
+        <div class="comic-track bottom-track">
+
+            <div class="comic-group">
+                <div class="comic-sticker">BOOM!</div>
+                <div class="comic-sticker">SUPER MODE!</div>
+                <div class="comic-sticker">LEVEL UP!</div>
+                <div class="comic-sticker">POW!</div>
+                <div class="comic-sticker">UNLOCK YOURSELF!</div>
+            </div>
+
+            <div class="comic-group" aria-hidden="true">
+                <div class="comic-sticker">BOOM!</div>
+                <div class="comic-sticker">SUPER MODE!</div>
+                <div class="comic-sticker">LEVEL UP!</div>
+                <div class="comic-sticker">POW!</div>
+                <div class="comic-sticker">UNLOCK YOURSELF!</div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <footer>
+        <span>CHARACTR © 2026</span>
+        <span>YOUR STORY. YOUR CHARACTER. YOUR UNIVERSE.</span>
+        <span>INSERT COIN ✦</span>
+    </footer>
+
+</div>
+
+</body>
+</html>

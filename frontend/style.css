@@ -1,0 +1,732 @@
+/* =====================================
+   CHARACTR - COMIC ARCADE THEME
+   Clean consolidated stylesheet
+===================================== */
+
+:root {
+    --bg: #080D1E;
+    --card: #F8EFCF;
+    --navy: #17264A;
+    --cyan: #43E8FF;
+    --pink: #FF4FA3;
+    --yellow: #FFD34E;
+    --purple: #A78BFA;
+    --orange: #FF914D;
+    --green: #48F2B2;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: #fff;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+button {
+    font: inherit;
+}
+
+.app-shell {
+    height: 100vh;
+    min-height: 650px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+/* =====================================
+   BACKGROUND
+===================================== */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background:
+        radial-gradient(circle at 10% 40%, #172e61 0, transparent 38%),
+        radial-gradient(circle at 90% 70%, #512052 0, transparent 35%),
+        #080D1E;
+}
+
+.halftone {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: .14;
+    background-image: radial-gradient(#43E8FF 1px, transparent 1.5px);
+    background-size: 10px 10px;
+}
+
+/* =====================================
+   HEADER
+===================================== */
+
+.topbar {
+    height: 65px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 5;
+    padding: 0 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(5, 10, 27, .9);
+    border-bottom: 1px solid #24416C;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 1000;
+}
+
+.logo:first-letter {
+    color: var(--cyan);
+}
+
+.logo span {
+    color: var(--pink);
+}
+
+.top-label,
+.player-label {
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: var(--cyan);
+}
+
+/* =====================================
+   CONTINUOUS COMIC PARADE
+   Requires setupContinuousMarquees() in script.js.
+   JS sets --cycle-distance and --marquee-duration.
+===================================== */
+
+.comic-lane {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    overflow: hidden;
+    width: 100%;
+    mask-image: linear-gradient(
+        90deg,
+        transparent,
+        black 8%,
+        black 92%,
+        transparent
+    );
+}
+
+.top-lane {
+    height: 115px;
+    padding: 12px 0;
+}
+
+.comic-track {
+    width: max-content;
+    height: 100%;
+    display: flex;
+    will-change: transform;
+    animation: moveRight var(--marquee-duration, 35s) linear infinite;
+}
+
+.comic-group {
+    display: flex;
+    height: 100%;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 28px;
+    padding: 0 18px;
+}
+
+.comic-character {
+    width: 130px;
+    height: 82px;
+    flex-shrink: 0;
+    border: 3px solid #080D1E;
+    box-shadow: 4px 4px #080D1E;
+    color: #111;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 4px;
+    animation: characterBounce 2.7s ease-in-out infinite;
+}
+
+.comic-character:nth-child(even) {
+    animation-delay: -1.3s;
+}
+
+.comic-character span {
+    font-size: 29px;
+}
+
+.comic-character b {
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.explorer { background: var(--cyan); }
+.thinker { background: var(--purple); }
+.clever { background: var(--yellow); }
+.leader { background: var(--pink); }
+.creator { background: var(--orange); }
+.empath { background: var(--green); }
+
+/* The track moves right by exactly one group's width.
+   Identical duplicated groups make the loop seamless. */
+@keyframes moveRight {
+    from {
+        transform: translateX(calc(-1 * var(--cycle-distance, 900px)));
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes characterBounce {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -10px; }
+}
+
+/* =====================================
+   MAIN QUIZ AREA
+===================================== */
+
+.quiz-stage {
+    flex: 1 1 auto;
+    min-height: 0;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--cyan) #17264A;
+}
+
+.quiz-card {
+    width: min(760px, 95%);
+    flex: 0 0 auto;
+    margin-block: auto;
+    background: var(--card);
+    color: var(--navy);
+    border: 5px solid #080D1E;
+    outline: 2px solid var(--cyan);
+    box-shadow:
+        12px 12px 0 rgba(0, 0, 0, .5),
+        0 0 35px rgba(67, 232, 255, .17);
+    padding: 18px 28px;
+    position: relative;
+    overflow: visible;
+}
+
+.quiz-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    color: var(--navy);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #D7CDAF;
+}
+
+.live-tag {
+    background: var(--pink);
+    color: #111;
+    padding: 8px 10px;
+    border: 2px solid #111;
+    transform: rotate(2deg);
+}
+
+.progress-info {
+    margin-top: 14px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 10px;
+    font-weight: bold;
+    color: #52617E;
+    letter-spacing: 1px;
+}
+
+.progress-track {
+    height: 9px;
+    background: #D8D0BA;
+    border: 1px solid var(--navy);
+    margin-top: 9px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 6.666%;
+    height: 100%;
+    background: var(--pink);
+    transition: width .25s ease;
+}
+
+.question-content {
+    padding-top: 17px;
+}
+
+.question-kicker {
+    color: #D63D5D;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 13px;
+}
+
+.question-content h1 {
+    font-size: clamp(22px, 2.4vw, 31px);
+    line-height: 1.2;
+    letter-spacing: -.7px;
+    font-weight: 1000;
+}
+
+.instruction {
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #66718A;
+}
+
+/* =====================================
+   ANSWER OPTIONS
+===================================== */
+
+.answer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 17px;
+}
+
+.answer-option {
+    width: 100%;
+    min-height: 58px;
+    cursor: pointer;
+    padding: 9px 11px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    background: #FFFDF5;
+    color: var(--navy);
+    border: 2px solid #C8BFA9;
+    box-shadow: 3px 3px #B0A68F;
+    transition: transform .2s, border-color .2s, background .2s;
+}
+
+.option-number {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    background: #E8E0CD;
+    display: grid;
+    place-items: center;
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.option-text {
+    flex: 1;
+    font-size: 12px;
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+.option-arrow {
+    opacity: 0;
+    color: #D63D5D;
+}
+
+.answer-option:hover {
+    transform: translateY(-3px);
+    border-color: #E63D67;
+}
+
+.answer-option:hover .option-arrow,
+.answer-option.is-selected .option-arrow {
+    opacity: 1;
+}
+
+.answer-option.is-selected {
+    background: #DDF8FA;
+    border: 3px solid #079EB9;
+    box-shadow: 3px 3px #079EB9;
+}
+
+.answer-option:focus-visible {
+    outline: 3px solid var(--pink);
+    outline-offset: 3px;
+}
+
+/* =====================================
+   QUIZ FOOTER / NEXT BUTTON
+===================================== */
+
+.quiz-footer {
+    margin-top: 17px;
+    padding-top: 12px;
+    border-top: 2px solid #D7CDAF;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.quiz-footer > span {
+    color: #737D93;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+#nextButton {
+    padding: 13px 21px;
+    border: 3px solid #080D1E;
+    background: var(--pink);
+    color: #111;
+    font-size: 11px;
+    font-weight: 1000;
+    cursor: pointer;
+    box-shadow: 4px 4px #080D1E;
+}
+
+#nextButton:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+#nextButton:not(:disabled):hover {
+    background: var(--yellow);
+    transform: translateY(-2px);
+}
+
+/* =====================================
+   COMIC DECORATIONS
+===================================== */
+
+.comic-effect {
+    position: absolute;
+    z-index: 0;
+    color: var(--yellow);
+    font-size: clamp(27px, 4vw, 55px);
+    font-weight: 1000;
+    font-style: italic;
+    -webkit-text-stroke: 2px #080D1E;
+    text-shadow: 4px 4px var(--pink);
+    animation: stickerFloat 3s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.effect-left {
+    left: 5%;
+    top: 18%;
+    transform: rotate(-15deg);
+}
+
+.effect-right {
+    right: 5%;
+    bottom: 20%;
+    transform: rotate(12deg);
+    animation-delay: -1.5s;
+}
+
+@keyframes stickerFloat {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -13px; }
+}
+
+/* =====================================
+   BOTTOM COMIC PARADE
+===================================== */
+
+.bottom-lane {
+    height: 80px;
+}
+
+/* Do not assign a fixed duration here.
+   JavaScript sets a duration based on group width. */
+.bottom-track {
+    animation-duration: var(--marquee-duration, 35s);
+}
+
+.comic-sticker {
+    flex-shrink: 0;
+    padding: 10px 20px;
+    background: var(--yellow);
+    color: #111;
+    border: 3px solid #080D1E;
+    box-shadow: 3px 3px #080D1E;
+    font-size: 11px;
+    font-weight: 1000;
+    transform: rotate(-3deg);
+}
+
+.comic-sticker:nth-child(even) {
+    background: var(--pink);
+    transform: rotate(3deg);
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+footer {
+    min-height: 37px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 3;
+    background: #080D1E;
+    border-top: 1px solid #24416C;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 4%;
+    gap: 10px;
+    color: #8490AC;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+/* =====================================
+   RESULTS SCREEN
+===================================== */
+
+.result-screen {
+    text-align: center;
+    padding: 5px 0;
+    animation: resultReveal .5s ease both;
+}
+
+.result-icon {
+    width: 58px;
+    height: 58px;
+    margin: 10px auto 7px;
+    display: grid;
+    place-items: center;
+    background: #17264A;
+    border: 3px solid var(--pink);
+    border-radius: 50%;
+    font-size: 30px;
+    box-shadow: 0 0 20px rgba(255,79,163,.3);
+}
+
+.result-title {
+    color: #D63D5D;
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 1000;
+}
+
+.result-description {
+    max-width: 460px;
+    margin: 7px auto 15px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #66718A;
+}
+
+.result-subheading {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #17264A;
+    margin-bottom: 12px;
+}
+
+.result-score-list {
+    max-width: 520px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 18px;
+    text-align: left;
+}
+
+.result-score-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 5px;
+    color: #17264A;
+    font-size: 9px;
+    font-weight: bold;
+}
+
+.result-score-label strong {
+    color: #D63D5D;
+}
+
+.result-score-track {
+    height: 8px;
+    background: #DDD4BD;
+    border: 1px solid #A9A18C;
+    overflow: hidden;
+}
+
+.result-score-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #079EB9, #FF4FA3);
+    transition: width .8s ease;
+}
+
+.result-id {
+    margin: 13px 0;
+    color: #66718A;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.restart-button {
+    padding: 12px 20px;
+    border: 3px solid #080D1E;
+    background: var(--yellow);
+    color: #111;
+    font-size: 11px;
+    font-weight: 1000;
+    cursor: pointer;
+    box-shadow: 4px 4px #080D1E;
+}
+
+.restart-button:hover {
+    background: var(--cyan);
+}
+
+@keyframes resultReveal {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================
+   MEDIUM SCREENS
+===================================== */
+
+@media (max-width: 1100px) and (min-width: 651px) {
+    .quiz-card {
+        width: min(760px, 98%);
+        padding: 17px 20px;
+    }
+
+    .quiz-stage {
+        padding-inline: 12px;
+    }
+}
+
+/* =====================================
+   MOBILE SCREENS
+===================================== */
+
+@media (max-width: 650px) {
+    .app-shell {
+        height: auto;
+        min-height: 100vh;
+        overflow: hidden;
+    }
+
+    .top-label {
+        display: none;
+    }
+
+    .topbar {
+        height: 58px;
+    }
+
+    .top-lane {
+        height: 85px;
+    }
+
+    .comic-character {
+        width: 105px;
+        height: 67px;
+    }
+
+    .quiz-stage {
+        flex: 1 0 auto;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        overflow: visible;
+        padding: 18px 12px;
+    }
+
+    .quiz-card {
+        width: 100%;
+        margin: 0;
+        padding: 19px 15px;
+    }
+
+    .answer-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .answer-option {
+        min-height: 55px;
+    }
+
+    .effect-left,
+    .effect-right {
+        display: none;
+    }
+
+    .bottom-lane {
+        height: 65px;
+    }
+
+    footer {
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .result-score-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================
+   REDUCED MOTION ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .comic-track,
+    .comic-character,
+    .comic-effect,
+    .result-screen {
+        animation: none !important;
+    }
+
+    .progress-fill,
+    .result-score-fill,
+    .answer-option,
+    #nextButton {
+        transition: none !important;
+    }
+}
